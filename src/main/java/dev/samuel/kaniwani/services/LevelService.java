@@ -22,13 +22,13 @@ public class LevelService {
 
     public List<LevelDTO> findAll() {
         List<Level> levels = repository.findAll();
-        return levels.stream().map(mapper::toDto).toList();
+        return levels.stream().map(mapper::toDTO).toList();
     }
 
     public LevelDTO findById(String id) {
         UUID levelId = UUID.fromString(id);
         Optional<Level> levelOptional = repository.findById(levelId);
-        return levelOptional.map(mapper::toDto).orElse(null);
+        return levelOptional.map(mapper::toDTO).orElse(null);
     }
 
     public Level save(LevelDTO levelDTO) {
@@ -49,6 +49,6 @@ public class LevelService {
         }
         Level level = levelOptional.get();
         level.setNumber(levelDTO.number());
-        return mapper.toDto(repository.save(level));
+        return mapper.toDTO(repository.save(level));
     }
 }

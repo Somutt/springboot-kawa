@@ -9,6 +9,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
+import java.util.List;
 
 @RestController
 @RequestMapping("/radicals")
@@ -17,6 +18,12 @@ public class RadicalController {
 
     public RadicalController(RadicalService service) {
         this.service = service;
+    }
+
+    @GetMapping
+    public ResponseEntity<List<RadicalDTO>> index() {
+        List<RadicalDTO> radicals = service.findAll();
+        return ResponseEntity.ok(radicals);
     }
 
     @GetMapping("/{id}")

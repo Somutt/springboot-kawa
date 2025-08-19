@@ -6,6 +6,7 @@ import dev.samuel.kaniwani.repositories.RadicalRepository;
 import dev.samuel.kaniwani.services.mappers.RadicalMapper;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -17,6 +18,11 @@ public class RadicalService {
     public RadicalService(RadicalRepository repository, RadicalMapper mapper) {
         this.repository = repository;
         this.mapper = mapper;
+    }
+
+    public List<RadicalDTO> findAll() {
+        List<Radical> radicals = repository.findAll();
+        return radicals.stream().map(mapper::toDTO).toList();
     }
 
     public RadicalDTO findById(String id) {

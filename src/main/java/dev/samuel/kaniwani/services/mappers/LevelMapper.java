@@ -1,11 +1,34 @@
 package dev.samuel.kaniwani.services.mappers;
 
 import dev.samuel.kaniwani.controllers.dtos.LevelDTO;
+import dev.samuel.kaniwani.controllers.dtos.RadicalDTO;
 import dev.samuel.kaniwani.entities.Level;
-import org.mapstruct.Mapper;
+import org.springframework.stereotype.Component;
+import java.util.List;
 
-@Mapper(componentModel = "spring")
-public interface LevelMapper {
-    Level toEntity(LevelDTO levelDTO);
-    LevelDTO toDto(Level level);
+@Component
+public class LevelMapper {
+    private final RadicalMapper radicalMapper;
+
+    public LevelMapper(RadicalMapper radicalMapper) {
+        this.radicalMapper = radicalMapper;
+    }
+
+    public Level toEntity(LevelDTO levelDTO) {
+        if (levelDTO == null) {
+            return null;
+        }
+        Level level = new Level();
+        level.setNumber(levelDTO.number());
+        return level;
+    }
+
+    public LevelDTO toDTO(Level level) {
+        if (level == null) {
+            return null;
+        }
+        Integer number = level.getNumber();
+        List<RadicalDTO> radicals = level.getRadicals().stream().map(this.radicalMapper::toDTO).toList();
+        return new LevelDTO(number, radicals);
+    }
 }

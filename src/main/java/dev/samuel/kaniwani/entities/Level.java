@@ -36,6 +36,10 @@ public class Level {
         this.number = number;
     }
 
+    public Set<Radical> getRadicals() {
+        return radicals;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
