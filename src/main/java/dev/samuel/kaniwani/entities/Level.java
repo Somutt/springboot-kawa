@@ -2,7 +2,9 @@ package dev.samuel.kaniwani.entities;
 
 import jakarta.persistence.*;
 
+import java.util.HashSet;
 import java.util.Objects;
+import java.util.Set;
 import java.util.UUID;
 
 @Entity
@@ -12,6 +14,9 @@ public class Level {
     private UUID id;
     @Column(nullable = false, unique = true)
     private Integer number;
+
+    @OneToMany(mappedBy = "level", cascade = CascadeType.ALL)
+    private final Set<Radical> radicals = new HashSet<>();
 
     public Level() {}
 

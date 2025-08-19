@@ -1,0 +1,37 @@
+package dev.samuel.kaniwani.controllers;
+
+import dev.samuel.kaniwani.controllers.dtos.RadicalDTO;
+import dev.samuel.kaniwani.controllers.utils.URIUtils;
+import dev.samuel.kaniwani.entities.Radical;
+import dev.samuel.kaniwani.services.RadicalService;
+import jakarta.validation.Valid;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.net.URI;
+
+@RestController
+@RequestMapping("/radicals")
+public class RadicalController {
+    private final RadicalService service;
+
+    public RadicalController(RadicalService service) {
+        this.service = service;
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<RadicalDTO> show(@PathVariable String id) {
+        RadicalDTO radicalDTO = service.findById(id);
+        if (radicalDTO == null) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(radicalDTO);
+    }
+
+    @PostMapping
+    public ResponseEntity<RadicalDTO> store(@RequestBody @Valid RadicalDTO radicalDTO) {
+        Radical radical = service.save(radicalDTO);
+        URI uri = URIUtils.createHeaderLocation(radical.getId());
+        return ResponseEntity.created(uri).body(radicalDTO);
+    }
+}

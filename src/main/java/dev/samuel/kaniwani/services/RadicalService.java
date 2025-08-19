@@ -1,0 +1,32 @@
+package dev.samuel.kaniwani.services;
+
+import dev.samuel.kaniwani.controllers.dtos.RadicalDTO;
+import dev.samuel.kaniwani.entities.Radical;
+import dev.samuel.kaniwani.repositories.RadicalRepository;
+import dev.samuel.kaniwani.services.mappers.RadicalMapper;
+import org.springframework.stereotype.Service;
+
+import java.util.Optional;
+import java.util.UUID;
+
+@Service
+public class RadicalService {
+    private final RadicalRepository repository;
+    private final RadicalMapper mapper;
+
+    public RadicalService(RadicalRepository repository, RadicalMapper mapper) {
+        this.repository = repository;
+        this.mapper = mapper;
+    }
+
+    public RadicalDTO findById(String id) {
+        UUID radicalId = UUID.fromString(id);
+        Optional<Radical> radicalOptional = repository.findById(radicalId);
+        return radicalOptional.map(mapper::toDTO).orElse(null);
+    }
+
+    public Radical save(RadicalDTO radicalDTO) {
+        Radical radical = mapper.toEntity(radicalDTO);
+        return repository.save(radical);
+    }
+}
