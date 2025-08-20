@@ -37,3 +37,13 @@ CREATE TABLE sentence(
     translation VARCHAR(60) NOT NULL UNIQUE,
     vocabulary_id UUID NOT NULL REFERENCES vocabulary(id)
 );
+
+CREATE TABLE kanji_radical(
+    kanji_id UUID NOT NULL,
+    radical_id UUID NOT NULL,
+    CONSTRAINT pk_kanji_radical PRIMARY KEY(kanji_id, radical_id)
+);
+
+ALTER TABLE kanji_radical ADD CONSTRAINT fk_kanji_radical_on_kanji FOREIGN KEY (kanji_id) REFERENCES kanji(id);
+
+ALTER TABLE kanji_radical ADD CONSTRAINT fk_kanji_radical_on_radical FOREIGN KEY (radical_id) REFERENCES radical(id);

@@ -18,6 +18,9 @@ public class Level {
     @OneToMany(mappedBy = "level", cascade = CascadeType.ALL)
     private final Set<Radical> radicals = new HashSet<>();
 
+    @OneToMany(mappedBy = "level", cascade = CascadeType.ALL)
+    private final Set<Kanji> kanji = new HashSet<>();
+
     public Level() {}
 
     public UUID getId() {
