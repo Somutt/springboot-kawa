@@ -30,6 +30,11 @@ public class KanjiService {
         return kanjiOptional.map(mapper::toDTO).orElse(null);
     }
 
+    public KanjiDTO findByIdeogram(String ideogram) {
+        Optional<Kanji> kanjiOptional = repository.findByIdeogram(ideogram);
+        return kanjiOptional.map(mapper::toDTO).orElse(null);
+    }
+
     public Kanji save(KanjiDTO kanjiDTO) {
         Kanji kanji = mapper.toEntity(kanjiDTO);
         return repository.save(kanji);

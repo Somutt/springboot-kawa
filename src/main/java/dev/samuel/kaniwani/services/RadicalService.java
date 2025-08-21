@@ -31,6 +31,11 @@ public class RadicalService {
         return radicalOptional.map(mapper::toDTO).orElse(null);
     }
 
+    public RadicalDTO findByIdeogram(String ideogram) {
+        Optional<Radical> radicalOptional = repository.findByIdeogram(ideogram);
+        return radicalOptional.map(mapper::toDTO).orElse(null);
+    }
+
     public Radical save(RadicalDTO radicalDTO) {
         Radical radical = mapper.toEntity(radicalDTO);
         return repository.save(radical);

@@ -26,9 +26,9 @@ public class RadicalController {
         return ResponseEntity.ok(radicals);
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<RadicalDTO> show(@PathVariable String id) {
-        RadicalDTO radicalDTO = service.findById(id);
+    @GetMapping("/{ideogram}")
+    public ResponseEntity<RadicalDTO> show(@PathVariable String ideogram) {
+        RadicalDTO radicalDTO = service.findByIdeogram(ideogram);
         if (radicalDTO == null) {
             return ResponseEntity.notFound().build();
         }
@@ -38,7 +38,7 @@ public class RadicalController {
     @PostMapping
     public ResponseEntity<RadicalDTO> store(@RequestBody @Valid RadicalDTO radicalDTO) {
         Radical radical = service.save(radicalDTO);
-        URI uri = URIUtils.createHeaderLocation(radical.getId());
+        URI uri = URIUtils.createHeaderLocationByIdeogram(radical.getIdeogram());
         return ResponseEntity.created(uri).body(radicalDTO);
     }
 }

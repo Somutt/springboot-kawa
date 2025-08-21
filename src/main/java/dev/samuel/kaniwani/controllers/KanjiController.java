@@ -26,9 +26,9 @@ public class KanjiController {
         return ResponseEntity.ok(kanji);
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<KanjiDTO> show(@PathVariable String id) {
-        KanjiDTO kanjiDTO = service.findById(id);
+    @GetMapping("/{ideogram}")
+    public ResponseEntity<KanjiDTO> show(@PathVariable String ideogram) {
+        KanjiDTO kanjiDTO = service.findByIdeogram(ideogram);
         if (kanjiDTO == null) {
             return ResponseEntity.notFound().build();
         }
@@ -38,7 +38,7 @@ public class KanjiController {
     @PostMapping
     public ResponseEntity<KanjiDTO> save(@RequestBody @Valid KanjiDTO kanjiDTO) {
         Kanji kanji = service.save(kanjiDTO);
-        URI uri = URIUtils.createHeaderLocation(kanji.getId());
+        URI uri = URIUtils.createHeaderLocationByIdeogram(kanji.getIdeogram());
         return ResponseEntity.created(uri).body(kanjiDTO);
     }
 

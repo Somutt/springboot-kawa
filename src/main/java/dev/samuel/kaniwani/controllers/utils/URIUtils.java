@@ -14,4 +14,8 @@ public class URIUtils {
         String levelNumber = String.valueOf(number);
         return ServletUriComponentsBuilder.fromCurrentRequest().path("/{number}").buildAndExpand(number).toUri();
     }
+
+    public static URI createHeaderLocationByIdeogram(String ideogram) {
+        return ServletUriComponentsBuilder.fromCurrentRequest().path("/{ideogram}").buildAndExpand(ideogram).toUri();
+    }
 }
