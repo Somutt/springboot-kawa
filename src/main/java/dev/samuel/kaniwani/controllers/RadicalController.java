@@ -51,4 +51,13 @@ public class RadicalController {
         service.delete(id);
         return ResponseEntity.noContent().build();
     }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<RadicalDTO> update(@PathVariable String id, @RequestBody @Valid RadicalDTO radicalDTO) {
+        radicalDTO = service.update(id, radicalDTO);
+        if (radicalDTO == null) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(radicalDTO);
+    }
 }

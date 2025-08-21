@@ -51,18 +51,7 @@ public class KanjiService {
         if (kanjiOptional.isEmpty()) {
             return null;
         }
-        Kanji kanji = kanjiOptional.get();
-        updateKanji(kanji, kanjiDTO);
+        Kanji kanji = mapper.toEntity(kanjiDTO);
         return mapper.toDTO(repository.save(kanji));
-    }
-
-    private void updateKanji(Kanji kanji, KanjiDTO kanjiDTO) {
-        kanji.setIdeogram(kanjiDTO.ideogram());
-        kanji.setMeaning(kanjiDTO.meaning());
-        kanji.setReading(kanjiDTO.reading());
-        kanji.setOnyomi(kanjiDTO.onyomi());
-        kanji.setKunyomi(kanjiDTO.kunyomi());
-        kanji.setSecondaries(kanjiDTO.secondaries());
-        kanji.setLevel(kanji.getLevel());
     }
 }

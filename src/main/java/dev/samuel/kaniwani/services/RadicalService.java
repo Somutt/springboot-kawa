@@ -5,7 +5,6 @@ import dev.samuel.kaniwani.entities.Radical;
 import dev.samuel.kaniwani.repositories.RadicalRepository;
 import dev.samuel.kaniwani.services.mappers.RadicalMapper;
 import org.springframework.stereotype.Service;
-
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -44,5 +43,15 @@ public class RadicalService {
     public void delete(String id) {
         UUID radicalId = UUID.fromString(id);
         repository.deleteById(radicalId);
+    }
+
+    public RadicalDTO update(String id, RadicalDTO radicalDTO) {
+        UUID radicalId = UUID.fromString(id);
+        Optional<Radical> radicalOptional = repository.findById(radicalId);
+        if (radicalOptional.isEmpty()) {
+            return null;
+        }
+        Radical radical = mapper.toEntity(radicalDTO);
+        return mapper.toDTO(repository.save(radical));
     }
 }
