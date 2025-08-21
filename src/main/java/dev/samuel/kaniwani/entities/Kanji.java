@@ -2,6 +2,9 @@ package dev.samuel.kaniwani.entities;
 
 import jakarta.persistence.*;
 
+import java.util.HashSet;
+import java.util.Objects;
+import java.util.Set;
 import java.util.UUID;
 
 @Entity
@@ -17,11 +20,15 @@ public class Kanji {
     private String reading;
     private String onyomi;
     private String kunyomi;
+    @Column(name = "secondary_meanings")
     private String secondaries;
 
     @ManyToOne
     @JoinColumn(name = "level_id")
     private Level level;
+
+    @OneToMany(mappedBy = "id.kanji")
+    private final Set<KanjiRadical> radicals = new HashSet<>();
 
     public UUID getId() {
         return id;
@@ -85,5 +92,21 @@ public class Kanji {
 
     public void setLevel(Level level) {
         this.level = level;
+    }
+
+    public Set<KanjiRadical> getRadicals() {
+        return radicals;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Kanji kanji = (Kanji) o;
+        return Objects.equals(id, kanji.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(id);
     }
 }
