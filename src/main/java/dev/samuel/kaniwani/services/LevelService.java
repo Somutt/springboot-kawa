@@ -5,7 +5,6 @@ import dev.samuel.kaniwani.entities.Level;
 import dev.samuel.kaniwani.repositories.LevelRepository;
 import dev.samuel.kaniwani.services.mappers.LevelMapper;
 import org.springframework.stereotype.Service;
-
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;

@@ -1,5 +1,6 @@
 package dev.samuel.kaniwani.services.mappers;
 
+import dev.samuel.kaniwani.controllers.dtos.KanjiCompDTO;
 import dev.samuel.kaniwani.controllers.dtos.KanjiDTO;
 import dev.samuel.kaniwani.controllers.dtos.RadicalDTO;
 import dev.samuel.kaniwani.entities.Kanji;
@@ -49,5 +50,15 @@ public class KanjiMapper {
                 kanjiRadical -> this.radicalMapper.toDTO(kanjiRadical.getRadical())).toList();
 
         return new KanjiDTO(ideogram, meaning, reading, onyomi, kunyomi, secondaries, level, radicals);
+    }
+
+    public KanjiCompDTO toCompDTO(Kanji kanji) {
+        if (kanji == null) {
+            return null;
+        }
+        String ideogram = kanji.getIdeogram();
+        String meaning = kanji.getMeaning();
+        String reading = kanji.getReading();
+        return new KanjiCompDTO(ideogram, meaning, reading);
     }
 }

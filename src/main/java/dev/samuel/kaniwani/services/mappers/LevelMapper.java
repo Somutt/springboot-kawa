@@ -1,8 +1,6 @@
 package dev.samuel.kaniwani.services.mappers;
 
-import dev.samuel.kaniwani.controllers.dtos.KanjiDTO;
-import dev.samuel.kaniwani.controllers.dtos.LevelDTO;
-import dev.samuel.kaniwani.controllers.dtos.RadicalDTO;
+import dev.samuel.kaniwani.controllers.dtos.*;
 import dev.samuel.kaniwani.entities.Level;
 import org.springframework.stereotype.Component;
 import java.util.List;
@@ -31,8 +29,8 @@ public class LevelMapper {
             return null;
         }
         Integer number = level.getNumber();
-        List<RadicalDTO> radicals = level.getRadicals().stream().map(this.radicalMapper::toDTO).toList();
-        List<KanjiDTO> kanji = level.getKanji().stream().map(this.kanjiMapper::toDTO).toList();
+        List<RadicalCompDTO> radicals = level.getRadicals().stream().map(this.radicalMapper::toCompDTO).toList();
+        List<KanjiCompDTO> kanji = level.getKanji().stream().map(this.kanjiMapper::toCompDTO).toList();
         return new LevelDTO(number, radicals, kanji);
     }
 }
