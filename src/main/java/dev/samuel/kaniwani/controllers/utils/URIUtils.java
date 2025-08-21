@@ -9,4 +9,9 @@ public class URIUtils {
     public static URI createHeaderLocation(UUID id) {
         return ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}").buildAndExpand(id).toUri();
     }
+
+    public static URI createHeaderLocationByNumber(Integer number) {
+        String levelNumber = String.valueOf(number);
+        return ServletUriComponentsBuilder.fromCurrentRequest().path("/{number}").buildAndExpand(number).toUri();
+    }
 }

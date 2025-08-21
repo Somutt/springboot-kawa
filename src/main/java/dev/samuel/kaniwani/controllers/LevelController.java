@@ -26,9 +26,9 @@ public class LevelController {
         return ResponseEntity.ok(levels);
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<LevelDTO> show(@PathVariable String id) {
-        LevelDTO levelDTO = service.findById(id);
+    @GetMapping("/{number}")
+    public ResponseEntity<LevelDTO> show(@PathVariable String number) {
+        LevelDTO levelDTO = service.findByNumber(number);
         if (levelDTO == null) {
             return ResponseEntity.notFound().build();
         }
@@ -38,7 +38,7 @@ public class LevelController {
     @PostMapping
     public ResponseEntity<LevelDTO> store(@RequestBody @Valid LevelDTO levelDTO) {
         Level level = service.save(levelDTO);
-        URI uri = URIUtils.createHeaderLocation(level.getId());
+        URI uri = URIUtils.createHeaderLocationByNumber(level.getNumber());
         return ResponseEntity.created(uri).body(levelDTO);
     }
 

@@ -30,6 +30,12 @@ public class LevelService {
         return levelOptional.map(mapper::toDTO).orElse(null);
     }
 
+    public LevelDTO findByNumber(String number) {
+        Integer levelNumber = Integer.parseInt(number);
+        Optional<Level> levelOptional = repository.findByNumber(levelNumber);
+        return levelOptional.map(mapper::toDTO).orElse(null);
+    }
+
     public Level save(LevelDTO levelDTO) {
         Level level = mapper.toEntity(levelDTO);
         return repository.save(level);
