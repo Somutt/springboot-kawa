@@ -51,4 +51,13 @@ public class KanjiController {
         service.delete(id);
         return ResponseEntity.noContent().build();
     }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<KanjiDTO> update(@PathVariable String id, @RequestBody @Valid KanjiDTO kanjiDTO) {
+        kanjiDTO = service.update(id, kanjiDTO);
+        if (kanjiDTO == null) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(kanjiDTO);
+    }
 }

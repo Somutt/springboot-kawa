@@ -40,4 +40,9 @@ public class RadicalService {
         Radical radical = mapper.toEntity(radicalDTO);
         return repository.save(radical);
     }
+
+    public void delete(String id) {
+        UUID radicalId = UUID.fromString(id);
+        repository.deleteById(radicalId);
+    }
 }

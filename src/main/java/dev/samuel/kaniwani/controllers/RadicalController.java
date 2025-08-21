@@ -41,4 +41,14 @@ public class RadicalController {
         URI uri = URIUtils.createHeaderLocationByIdeogram(radical.getIdeogram());
         return ResponseEntity.created(uri).body(radicalDTO);
     }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> destroy(@PathVariable String id) {
+        RadicalDTO radicalDTO = service.findById(id);
+        if (radicalDTO == null) {
+            return ResponseEntity.notFound().build();
+        }
+        service.delete(id);
+        return ResponseEntity.noContent().build();
+    }
 }
