@@ -41,4 +41,14 @@ public class KanjiController {
         URI uri = URIUtils.createHeaderLocation(kanji.getId());
         return ResponseEntity.created(uri).body(kanjiDTO);
     }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> destroy(@PathVariable String id) {
+        KanjiDTO kanjiDTO = service.findById(id);
+        if (kanjiDTO == null) {
+            return ResponseEntity.notFound().build();
+        }
+        service.delete(id);
+        return ResponseEntity.noContent().build();
+    }
 }

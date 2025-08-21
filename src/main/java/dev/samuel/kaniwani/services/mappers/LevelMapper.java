@@ -1,5 +1,6 @@
 package dev.samuel.kaniwani.services.mappers;
 
+import dev.samuel.kaniwani.controllers.dtos.KanjiDTO;
 import dev.samuel.kaniwani.controllers.dtos.LevelDTO;
 import dev.samuel.kaniwani.controllers.dtos.RadicalDTO;
 import dev.samuel.kaniwani.entities.Level;
@@ -9,9 +10,11 @@ import java.util.List;
 @Component
 public class LevelMapper {
     private final RadicalMapper radicalMapper;
+    private final KanjiMapper kanjiMapper;
 
-    public LevelMapper(RadicalMapper radicalMapper) {
+    public LevelMapper(RadicalMapper radicalMapper, KanjiMapper kanjiMapper) {
         this.radicalMapper = radicalMapper;
+        this.kanjiMapper = kanjiMapper;
     }
 
     public Level toEntity(LevelDTO levelDTO) {
@@ -29,6 +32,7 @@ public class LevelMapper {
         }
         Integer number = level.getNumber();
         List<RadicalDTO> radicals = level.getRadicals().stream().map(this.radicalMapper::toDTO).toList();
-        return new LevelDTO(number, radicals);
+        List<KanjiDTO> kanji = level.getKanji().stream().map(this.kanjiMapper::toDTO).toList();
+        return new LevelDTO(number, radicals, kanji);
     }
 }

@@ -34,4 +34,9 @@ public class KanjiService {
         Kanji kanji = mapper.toEntity(kanjiDTO);
         return repository.save(kanji);
     }
+
+    public void delete(String id) {
+        UUID kanjiId = UUID.fromString(id);
+        repository.deleteById(kanjiId);
+    }
 }

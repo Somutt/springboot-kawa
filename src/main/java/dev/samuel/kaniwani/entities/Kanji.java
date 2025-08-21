@@ -109,4 +109,9 @@ public class Kanji {
     public int hashCode() {
         return Objects.hashCode(id);
     }
+
+    @Override
+    public String toString() {
+        return "Kanji - Ideogram: " + ideogram + ", Meaning: " + meaning + ", Reading: " + reading;
+    }
 }

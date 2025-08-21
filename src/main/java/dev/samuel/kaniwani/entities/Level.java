@@ -43,6 +43,10 @@ public class Level {
         return radicals;
     }
 
+    public Set<Kanji> getKanji() {
+        return kanji;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
