@@ -1,8 +1,9 @@
 package dev.samuel.kaniwani.entities;
 
 import jakarta.persistence.*;
-
+import java.util.HashSet;
 import java.util.Objects;
+import java.util.Set;
 import java.util.UUID;
 
 @Entity
@@ -18,6 +19,9 @@ public class Radical {
     @ManyToOne
     @JoinColumn(name = "level_id")
     private Level level;
+
+    @OneToMany(mappedBy = "id.radical")
+    private final Set<KanjiRadical> kanji = new HashSet<>();
 
     public Radical() {}
 
@@ -51,6 +55,10 @@ public class Radical {
 
     public void setLevel(Level level) {
         this.level = level;
+    }
+
+    public Set<KanjiRadical> getKanji() {
+        return kanji;
     }
 
     @Override

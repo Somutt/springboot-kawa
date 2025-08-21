@@ -7,12 +7,10 @@ import java.util.List;
 
 @Component
 public class LevelMapper {
-    private final RadicalMapper radicalMapper;
-    private final KanjiMapper kanjiMapper;
+    private final KanjiRadicalMapper kanjiRadicalMapper;
 
-    public LevelMapper(RadicalMapper radicalMapper, KanjiMapper kanjiMapper) {
-        this.radicalMapper = radicalMapper;
-        this.kanjiMapper = kanjiMapper;
+    public LevelMapper(KanjiRadicalMapper kanjiRadicalMapper) {
+        this.kanjiRadicalMapper = kanjiRadicalMapper;
     }
 
     public Level toEntity(LevelDTO levelDTO) {
@@ -29,8 +27,8 @@ public class LevelMapper {
             return null;
         }
         Integer number = level.getNumber();
-        List<RadicalCompDTO> radicals = level.getRadicals().stream().map(this.radicalMapper::toCompDTO).toList();
-        List<KanjiCompDTO> kanji = level.getKanji().stream().map(this.kanjiMapper::toCompDTO).toList();
+        List<RadicalCompDTO> radicals = level.getRadicals().stream().map(this.kanjiRadicalMapper::toRadicalCompDTO).toList();
+        List<KanjiCompDTO> kanji = level.getKanji().stream().map(this.kanjiRadicalMapper::toKanjiCompDTO).toList();
         return new LevelDTO(number, radicals, kanji);
     }
 }

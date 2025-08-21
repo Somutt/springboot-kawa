@@ -1,8 +1,7 @@
 package dev.samuel.kaniwani.services.mappers;
 
-import dev.samuel.kaniwani.controllers.dtos.KanjiCompDTO;
 import dev.samuel.kaniwani.controllers.dtos.KanjiDTO;
-import dev.samuel.kaniwani.controllers.dtos.RadicalDTO;
+import dev.samuel.kaniwani.controllers.dtos.RadicalCompDTO;
 import dev.samuel.kaniwani.entities.Kanji;
 import dev.samuel.kaniwani.repositories.LevelRepository;
 import org.springframework.stereotype.Component;
@@ -12,12 +11,11 @@ import java.util.List;
 @Component
 public class KanjiMapper {
     private final LevelRepository levelRepository;
-    private final RadicalMapper radicalMapper;
+    private final KanjiRadicalMapper kanjiRadicalMapper;
 
-    public KanjiMapper(LevelRepository levelRepository,
-                       RadicalMapper radicalMapper) {
+    public KanjiMapper(LevelRepository levelRepository, KanjiRadicalMapper kanjiRadicalMapper) {
         this.levelRepository = levelRepository;
-        this.radicalMapper = radicalMapper;
+        this.kanjiRadicalMapper = kanjiRadicalMapper;
     }
 
     public Kanji toEntity(KanjiDTO kanjiDTO) {
@@ -46,19 +44,9 @@ public class KanjiMapper {
         String kunyomi = kanji.getKunyomi();
         String secondaries = kanji.getSecondaries();
         Integer level = kanji.getLevel().getNumber();
-        List<RadicalDTO> radicals = kanji.getRadicals().stream().map(
-                kanjiRadical -> this.radicalMapper.toDTO(kanjiRadical.getRadical())).toList();
+        List<RadicalCompDTO> radicals = kanji.getRadicals().stream().map(
+                kanjiRadical -> this.kanjiRadicalMapper.toRadicalCompDTO(kanjiRadical.getRadical())).toList();
 
         return new KanjiDTO(ideogram, meaning, reading, onyomi, kunyomi, secondaries, level, radicals);
-    }
-
-    public KanjiCompDTO toCompDTO(Kanji kanji) {
-        if (kanji == null) {
-            return null;
-        }
-        String ideogram = kanji.getIdeogram();
-        String meaning = kanji.getMeaning();
-        String reading = kanji.getReading();
-        return new KanjiCompDTO(ideogram, meaning, reading);
     }
 }
