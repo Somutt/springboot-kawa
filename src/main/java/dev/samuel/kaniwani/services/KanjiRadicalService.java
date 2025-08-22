@@ -9,6 +9,7 @@ import dev.samuel.kaniwani.repositories.KanjiRepository;
 import dev.samuel.kaniwani.repositories.RadicalRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
 import java.util.UUID;
 
 @Service
@@ -25,9 +26,9 @@ public class KanjiRadicalService {
         this.radicalRepository = radicalRepository;
     }
 
-    public void attach(String kanjiId, KanjiRadicalDTO dtos) {
+    public void attach(String kanjiId, KanjiRadicalDTO dto) {
         Kanji kanji = kanjiRepository.findById(UUID.fromString(kanjiId)).orElse(null);
-        for (UUID id : dtos.radicalId()) {
+        for (UUID id : dto.radicalId()) {
             Radical radical = radicalRepository.findById(id).orElse(null);
             if (radical == null) {
                 continue;
@@ -36,6 +37,22 @@ public class KanjiRadicalService {
             assert kanji != null;
             kanji.getRadicals().add(kanjiRadical);
             radical.getKanji().add(kanjiRadical);
+        }
+    }
+
+    public void detach(String kanjiId, KanjiRadicalDTO dto) {
+        Kanji kanji = kanjiRepository.findById(UUID.fromString(kanjiId)).orElse(null);
+        for (UUID id : dto.radicalId()) {
+            Radical radical = radicalRepository.findById(id).orElse(null);
+            if (radical == null) {
+                continue;
+            }
+            KanjiRadical aux = new KanjiRadical(kanji, radical);
+            Optional<KanjiRadical> kanjiRadical = repository.findById(aux.getId());
+            assert kanji != null;
+            kanji.getRadicals().remove(kanjiRadical.get());
+            radical.getKanji().remove(kanjiRadical.get());
+            repository.deleteById(kanjiRadical.get().getId());
         }
     }
 }

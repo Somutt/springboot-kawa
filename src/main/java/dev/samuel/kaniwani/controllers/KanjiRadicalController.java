@@ -16,8 +16,14 @@ public class KanjiRadicalController {
     }
 
     @PostMapping("/{id}")
-    public ResponseEntity<Void> attach(@PathVariable String id, @RequestBody @Valid KanjiRadicalDTO dtos) {
-        service.attach(id, dtos);
+    public ResponseEntity<Void> attach(@PathVariable String id, @RequestBody @Valid KanjiRadicalDTO dto) {
+        service.attach(id, dto);
+        return ResponseEntity.ok().build();
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> detach(@PathVariable String id, @RequestBody @Valid KanjiRadicalDTO dto) {
+        service.detach(id, dto);
         return ResponseEntity.ok().build();
     }
 }
