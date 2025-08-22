@@ -1,6 +1,7 @@
 package dev.samuel.kaniwani.services;
 
 import dev.samuel.kaniwani.controllers.dtos.KanjiDTO;
+import dev.samuel.kaniwani.controllers.utils.KanjiUtils;
 import dev.samuel.kaniwani.entities.Kanji;
 import dev.samuel.kaniwani.repositories.KanjiRepository;
 import dev.samuel.kaniwani.services.mappers.KanjiMapper;
@@ -13,10 +14,12 @@ import java.util.UUID;
 public class KanjiService {
     private final KanjiRepository repository;
     private final KanjiMapper mapper;
+    private final KanjiUtils utils;
 
-    public KanjiService(KanjiRepository repository, KanjiMapper mapper) {
+    public KanjiService(KanjiRepository repository, KanjiMapper mapper, KanjiUtils utils) {
         this.repository = repository;
         this.mapper = mapper;
+        this.utils = utils;
     }
 
     public List<KanjiDTO> findAll() {
@@ -51,7 +54,8 @@ public class KanjiService {
         if (kanjiOptional.isEmpty()) {
             return null;
         }
-        Kanji kanji = mapper.toEntity(kanjiDTO);
+        Kanji kanji =  kanjiOptional.get();
+        utils.updateKanjiFromDTO(kanji, kanjiDTO);
         return mapper.toDTO(repository.save(kanji));
     }
 }

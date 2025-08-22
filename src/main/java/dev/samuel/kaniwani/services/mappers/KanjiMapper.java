@@ -2,19 +2,19 @@ package dev.samuel.kaniwani.services.mappers;
 
 import dev.samuel.kaniwani.controllers.dtos.KanjiDTO;
 import dev.samuel.kaniwani.controllers.dtos.RadicalCompDTO;
+import dev.samuel.kaniwani.controllers.utils.KanjiUtils;
 import dev.samuel.kaniwani.entities.Kanji;
-import dev.samuel.kaniwani.repositories.LevelRepository;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
 
 @Component
 public class KanjiMapper {
-    private final LevelRepository levelRepository;
+    private final KanjiUtils kanjiUtils;
     private final KanjiRadicalMapper kanjiRadicalMapper;
 
-    public KanjiMapper(LevelRepository levelRepository, KanjiRadicalMapper kanjiRadicalMapper) {
-        this.levelRepository = levelRepository;
+    public KanjiMapper(KanjiUtils kanjiUtils, KanjiRadicalMapper kanjiRadicalMapper) {
+        this.kanjiUtils = kanjiUtils;
         this.kanjiRadicalMapper = kanjiRadicalMapper;
     }
 
@@ -23,13 +23,7 @@ public class KanjiMapper {
             return null;
         }
         Kanji kanji = new Kanji();
-        kanji.setIdeogram(kanjiDTO.ideogram());
-        kanji.setMeaning(kanjiDTO.meaning());
-        kanji.setReading(kanjiDTO.reading());
-        kanji.setOnyomi(kanjiDTO.onyomi());
-        kanji.setKunyomi(kanjiDTO.kunyomi());
-        kanji.setSecondaries(kanjiDTO.secondaries());
-        kanji.setLevel(levelRepository.findByNumber(kanjiDTO.level()).orElse(null));
+        kanjiUtils.updateKanjiFromDTO(kanji, kanjiDTO);
         return kanji;
     }
 

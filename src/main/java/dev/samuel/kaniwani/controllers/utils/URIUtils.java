@@ -12,7 +12,7 @@ public class URIUtils {
 
     public static URI createHeaderLocationByNumber(Integer number) {
         String levelNumber = String.valueOf(number);
-        return ServletUriComponentsBuilder.fromCurrentRequest().path("/{number}").buildAndExpand(number).toUri();
+        return ServletUriComponentsBuilder.fromCurrentRequest().path("/{number}").buildAndExpand(levelNumber).toUri();
     }
 
     public static URI createHeaderLocationByIdeogram(String ideogram) {

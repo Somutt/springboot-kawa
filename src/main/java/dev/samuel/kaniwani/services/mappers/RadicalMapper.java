@@ -2,19 +2,19 @@ package dev.samuel.kaniwani.services.mappers;
 
 import dev.samuel.kaniwani.controllers.dtos.KanjiCompDTO;
 import dev.samuel.kaniwani.controllers.dtos.RadicalDTO;
+import dev.samuel.kaniwani.controllers.utils.RadicalUtils;
 import dev.samuel.kaniwani.entities.Radical;
-import dev.samuel.kaniwani.repositories.LevelRepository;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
 
 @Component
 public class RadicalMapper {
-    private final LevelRepository levelRepository;
+    private final RadicalUtils radicalUtils;
     private final KanjiRadicalMapper kanjiRadicalMapper;
 
-    public RadicalMapper(LevelRepository levelRepository, KanjiRadicalMapper kanjiRadicalMapper) {
-        this.levelRepository = levelRepository;
+    public RadicalMapper(RadicalUtils radicalUtils, KanjiRadicalMapper kanjiRadicalMapper) {
+        this.radicalUtils = radicalUtils;
         this.kanjiRadicalMapper = kanjiRadicalMapper;
     }
 
@@ -23,9 +23,7 @@ public class RadicalMapper {
             return null;
         }
         Radical radical = new Radical();
-        radical.setIdeogram(radicalDTO.ideogram());
-        radical.setMeaning(radicalDTO.meaning());
-        radical.setLevel(levelRepository.findByNumber(radicalDTO.level()).orElse(null));
+        radicalUtils.updateRadicalFromDTO(radical, radicalDTO);
         return radical;
     }
 

@@ -1,6 +1,7 @@
 package dev.samuel.kaniwani.services;
 
 import dev.samuel.kaniwani.controllers.dtos.RadicalDTO;
+import dev.samuel.kaniwani.controllers.utils.RadicalUtils;
 import dev.samuel.kaniwani.entities.Radical;
 import dev.samuel.kaniwani.repositories.RadicalRepository;
 import dev.samuel.kaniwani.services.mappers.RadicalMapper;
@@ -13,10 +14,12 @@ import java.util.UUID;
 public class RadicalService {
     private final RadicalRepository repository;
     private final RadicalMapper mapper;
+    private final RadicalUtils utils;
 
-    public RadicalService(RadicalRepository repository, RadicalMapper mapper) {
+    public RadicalService(RadicalRepository repository, RadicalMapper mapper, RadicalUtils utils) {
         this.repository = repository;
         this.mapper = mapper;
+        this.utils = utils;
     }
 
     public List<RadicalDTO> findAll() {
@@ -51,7 +54,8 @@ public class RadicalService {
         if (radicalOptional.isEmpty()) {
             return null;
         }
-        Radical radical = mapper.toEntity(radicalDTO);
+        Radical radical = radicalOptional.get();
+        utils.updateRadicalFromDTO(radical, radicalDTO);
         return mapper.toDTO(repository.save(radical));
     }
 }
