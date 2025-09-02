@@ -1,6 +1,9 @@
 spring:
   application:
     name: Kaniwani
+  web:
+    resources:
+      add-mappings: false
   datasource:
     url: jdbc:postgresql://localhost:5432/db_kaniwani
     username: postgres
