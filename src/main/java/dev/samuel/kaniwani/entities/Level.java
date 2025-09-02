@@ -20,6 +20,9 @@ public class Level {
     @OneToMany(mappedBy = "level", cascade = CascadeType.ALL)
     private final Set<Kanji> kanji = new HashSet<>();
 
+    @OneToMany(mappedBy = "level")
+    private final Set<Vocabulary> vocabularies = new HashSet<>();
+
     public Level() {}
 
     public UUID getId() {
@@ -44,6 +47,10 @@ public class Level {
 
     public Set<Kanji> getKanji() {
         return kanji;
+    }
+
+    public Set<Vocabulary> getVocabularies() {
+        return vocabularies;
     }
 
     @Override
