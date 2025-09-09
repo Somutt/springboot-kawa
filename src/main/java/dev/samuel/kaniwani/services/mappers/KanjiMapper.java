@@ -19,18 +19,14 @@ public class KanjiMapper {
     }
 
     public Kanji toEntity(KanjiDTO kanjiDTO) {
-        if (kanjiDTO == null) {
-            return null;
-        }
+        if (kanjiDTO == null) { return null; }
         Kanji kanji = new Kanji();
         kanjiUtils.updateKanjiFromDTO(kanji, kanjiDTO);
         return kanji;
     }
 
     public KanjiDTO toDTO(Kanji kanji) {
-        if (kanji == null) {
-            return null;
-        }
+        if (kanji == null) { return null; }
         String ideogram = kanji.getIdeogram();
         String meaning = kanji.getMeaning();
         String reading = kanji.getReading();

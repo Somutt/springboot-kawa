@@ -86,6 +86,10 @@ public class Vocabulary {
         this.level = level;
     }
 
+    public Set<Sentence> getSentences() {
+        return sentences;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
