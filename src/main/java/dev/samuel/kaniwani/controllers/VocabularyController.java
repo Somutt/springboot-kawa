@@ -6,10 +6,7 @@ import dev.samuel.kaniwani.entities.Vocabulary;
 import dev.samuel.kaniwani.services.VocabularyService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
 
@@ -20,6 +17,13 @@ public class VocabularyController {
 
     public VocabularyController(VocabularyService service) {
         this.service = service;
+    }
+
+    @GetMapping("/{ideogram}")
+    public ResponseEntity<VocabularyDTO> show(@PathVariable String ideogram) {
+        VocabularyDTO vocabularyDTO = service.findByIdeogram(ideogram);
+        if (vocabularyDTO == null) { return ResponseEntity.notFound().build(); }
+        return ResponseEntity.ok(vocabularyDTO);
     }
 
     @PostMapping

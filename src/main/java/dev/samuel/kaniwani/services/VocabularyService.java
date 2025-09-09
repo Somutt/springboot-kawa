@@ -7,6 +7,8 @@ import dev.samuel.kaniwani.repositories.VocabularyRepository;
 import dev.samuel.kaniwani.services.mappers.VocabularyMapper;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 @Service
 public class VocabularyService {
     private final VocabularyRepository repository;
@@ -17,6 +19,11 @@ public class VocabularyService {
         this.repository = repository;
         this.mapper = mapper;
         this.utils = utils;
+    }
+
+    public VocabularyDTO findByIdeogram(String ideogram) {
+        Optional<Vocabulary> vocabularyOptional = repository.findByIdeogram(ideogram);
+        return vocabularyOptional.map(mapper::toDTO).orElse(null);
     }
 
     public Vocabulary save(VocabularyDTO vocabularyDTO) {
