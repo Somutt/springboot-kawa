@@ -14,9 +14,11 @@ public class Vocabulary {
     private UUID id;
     @Column(nullable = false)
     private String meaning;
+    @Column(nullable = false, unique = true)
+    private String ideogram;
     @Column(nullable = false)
     private String reading;
-    @Column(nullable = false)
+    @Column(name = "word_type", nullable = false)
     private String wordType;
     @Column(name = "secondary_meanings")
     private String secondaryMeaning;
@@ -44,6 +46,14 @@ public class Vocabulary {
 
     public void setMeaning(String meaning) {
         this.meaning = meaning;
+    }
+
+    public String getIdeogram() {
+        return ideogram;
+    }
+
+    public void setIdeogram(String ideogram) {
+        this.ideogram = ideogram;
     }
 
     public String getReading() {
@@ -104,6 +114,6 @@ public class Vocabulary {
 
     @Override
     public String toString() {
-        return "Vocabulary - Meaning: " + meaning + ", Reading: " + reading + " Type: " + wordType;
+        return "Vocabulary - Meaning: " + meaning + ", Ideogram: " + ideogram + " Type: " + wordType;
     }
 }

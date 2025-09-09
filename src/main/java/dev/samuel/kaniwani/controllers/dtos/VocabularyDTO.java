@@ -7,6 +7,7 @@ import java.util.List;
 
 public record VocabularyDTO(
         @NotBlank String meaning,
+        @NotBlank String ideogram,
         @NotBlank String reading,
         @NotBlank String wordType,
         String secondaryMeaning,

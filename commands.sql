@@ -24,6 +24,7 @@ CREATE TABLE kanji(
 CREATE TABLE vocabulary(
     id UUID NOT NULL PRIMARY KEY,
     meaning VARCHAR(15) NOT NULL,
+    ideogram VARCHAR(10) NOT NULL UNIQUE,
     reading VARCHAR(10) NOT NULL,
     word_type VARCHAR(20) NOT NULL,
     secondary_meanings VARCHAR(30),

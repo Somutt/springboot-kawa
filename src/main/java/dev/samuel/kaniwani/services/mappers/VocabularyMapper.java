@@ -28,6 +28,7 @@ public class VocabularyMapper {
     public VocabularyDTO toDTO(Vocabulary vocabulary) {
         if (vocabulary == null) { return null; }
         String meaning = vocabulary.getMeaning();
+        String ideogram = vocabulary.getIdeogram();
         String reading = vocabulary.getReading();
         String wordType = vocabulary.getWordType();
         String secondaryMeaning = vocabulary.getSecondaryMeaning();
@@ -35,6 +36,6 @@ public class VocabularyMapper {
         Integer level = vocabulary.getLevel().getNumber();
         List<SentenceDTO> sentences = vocabulary.getSentences().stream().map(this.sentenceMapper::toDTO).toList();
 
-        return new VocabularyDTO(meaning, reading, wordType, secondaryMeaning, secondaryReading, level, sentences);
+        return new VocabularyDTO(meaning, ideogram, reading, wordType, secondaryMeaning, secondaryReading, level, sentences);
     }
 }

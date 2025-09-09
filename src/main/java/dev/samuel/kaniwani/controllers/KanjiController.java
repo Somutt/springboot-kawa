@@ -29,9 +29,7 @@ public class KanjiController {
     @GetMapping("/{ideogram}")
     public ResponseEntity<KanjiDTO> show(@PathVariable String ideogram) {
         KanjiDTO kanjiDTO = service.findByIdeogram(ideogram);
-        if (kanjiDTO == null) {
-            return ResponseEntity.notFound().build();
-        }
+        if (kanjiDTO == null) { return ResponseEntity.notFound().build(); }
         return ResponseEntity.ok(kanjiDTO);
     }
 
@@ -45,9 +43,7 @@ public class KanjiController {
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> destroy(@PathVariable String id) {
         KanjiDTO kanjiDTO = service.findById(id);
-        if (kanjiDTO == null) {
-            return ResponseEntity.notFound().build();
-        }
+        if (kanjiDTO == null) { return ResponseEntity.notFound().build(); }
         service.delete(id);
         return ResponseEntity.noContent().build();
     }
@@ -55,9 +51,7 @@ public class KanjiController {
     @PutMapping("/{id}")
     public ResponseEntity<KanjiDTO> update(@PathVariable String id, @RequestBody @Valid KanjiDTO kanjiDTO) {
         kanjiDTO = service.update(id, kanjiDTO);
-        if (kanjiDTO == null) {
-            return ResponseEntity.notFound().build();
-        }
+        if (kanjiDTO == null) { return ResponseEntity.notFound().build(); }
         return ResponseEntity.ok(kanjiDTO);
     }
 }

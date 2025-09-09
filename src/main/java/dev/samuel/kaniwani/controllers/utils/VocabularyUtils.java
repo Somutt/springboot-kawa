@@ -15,6 +15,7 @@ public class VocabularyUtils {
 
     public void updateVocabularyFromDTO(Vocabulary vocabulary, VocabularyDTO vocabularyDTO) {
         vocabulary.setMeaning(vocabularyDTO.meaning());
+        vocabulary.setIdeogram(vocabularyDTO.ideogram());
         vocabulary.setReading(vocabularyDTO.reading());
         vocabulary.setWordType(vocabularyDTO.wordType());
         vocabulary.setSecondaryMeaning(vocabularyDTO.secondaryMeaning());
