@@ -1,6 +1,5 @@
 package dev.samuel.kaniwani.entities;
 
-import dev.samuel.kaniwani.services.Sentence;
 import jakarta.persistence.*;
 
 import java.util.HashSet;

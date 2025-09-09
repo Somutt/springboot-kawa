@@ -29,9 +29,7 @@ public class LevelController {
     @GetMapping("/{number}")
     public ResponseEntity<LevelDTO> show(@PathVariable String number) {
         LevelDTO levelDTO = service.findByNumber(number);
-        if (levelDTO == null) {
-            return ResponseEntity.notFound().build();
-        }
+        if (levelDTO == null) { return ResponseEntity.notFound().build(); }
         return ResponseEntity.ok(levelDTO);
     }
 
@@ -45,9 +43,7 @@ public class LevelController {
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> destroy(@PathVariable String id) {
         LevelDTO levelDTO = service.findById(id);
-        if (levelDTO == null) {
-            return ResponseEntity.notFound().build();
-        }
+        if (levelDTO == null) { return ResponseEntity.notFound().build(); }
         service.delete(id);
         return ResponseEntity.noContent().build();
     }
@@ -55,9 +51,7 @@ public class LevelController {
     @PutMapping("/{id}")
     public ResponseEntity<LevelDTO> update(@PathVariable String id, @RequestBody @Valid LevelDTO levelDTO) {
         levelDTO = service.update(id, levelDTO);
-        if (levelDTO == null) {
-            return ResponseEntity.notFound().build();
-        }
+        if (levelDTO == null) { return ResponseEntity.notFound().build(); }
         return ResponseEntity.ok(levelDTO);
     }
 }

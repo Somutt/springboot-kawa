@@ -1,6 +1,5 @@
-package dev.samuel.kaniwani.services;
+package dev.samuel.kaniwani.entities;
 
-import dev.samuel.kaniwani.entities.Vocabulary;
 import jakarta.persistence.*;
 
 import java.util.Objects;

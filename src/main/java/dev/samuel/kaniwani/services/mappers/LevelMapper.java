@@ -14,18 +14,14 @@ public class LevelMapper {
     }
 
     public Level toEntity(LevelDTO levelDTO) {
-        if (levelDTO == null) {
-            return null;
-        }
+        if (levelDTO == null) { return null; }
         Level level = new Level();
         level.setNumber(levelDTO.number());
         return level;
     }
 
     public LevelDTO toDTO(Level level) {
-        if (level == null) {
-            return null;
-        }
+        if (level == null) { return null; }
         Integer number = level.getNumber();
         List<RadicalCompDTO> radicals = level.getRadicals().stream().map(this.kanjiRadicalMapper::toRadicalCompDTO).toList();
         List<KanjiCompDTO> kanji = level.getKanji().stream().map(this.kanjiRadicalMapper::toKanjiCompDTO).toList();
