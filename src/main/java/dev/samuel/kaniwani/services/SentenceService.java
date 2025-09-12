@@ -6,6 +6,7 @@ import dev.samuel.kaniwani.repositories.SentenceRepository;
 import dev.samuel.kaniwani.services.mappers.SentenceMapper;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -17,6 +18,11 @@ public class SentenceService {
     public SentenceService(SentenceRepository repository, SentenceMapper mapper) {
         this.repository = repository;
         this.mapper = mapper;
+    }
+
+    public List<SentenceDTO> findAll() {
+        List<Sentence> sentences = repository.findAll();
+        return sentences.stream().map(mapper::toDTO).toList();
     }
 
     public SentenceDTO findById(String id) {

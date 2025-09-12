@@ -19,18 +19,14 @@ public class RadicalMapper {
     }
 
     public Radical toEntity(RadicalDTO radicalDTO) {
-        if (radicalDTO == null) {
-            return null;
-        }
+        if (radicalDTO == null) { return null; }
         Radical radical = new Radical();
         radicalUtils.updateRadicalFromDTO(radical, radicalDTO);
         return radical;
     }
 
     public RadicalDTO toDTO(Radical radical) {
-        if (radical == null) {
-            return null;
-        }
+        if (radical == null) { return null; }
         String ideogram = radical.getIdeogram();
         String meaning = radical.getMeaning();
         Integer level = radical.getLevel().getNumber();

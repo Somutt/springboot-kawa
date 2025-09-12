@@ -9,6 +9,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
+import java.util.List;
 
 @RestController
 @RequestMapping("/sentences")
@@ -17,6 +18,12 @@ public class SentenceController {
 
     public SentenceController(SentenceService service) {
         this.service = service;
+    }
+
+    @GetMapping
+    public ResponseEntity<List<SentenceDTO>> index() {
+        List<SentenceDTO> sentences = service.findAll();
+        return ResponseEntity.ok(sentences);
     }
 
     @GetMapping("/{id}")
