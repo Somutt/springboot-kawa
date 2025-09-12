@@ -1,5 +1,6 @@
 package dev.samuel.kaniwani.services.mappers;
 
+import dev.samuel.kaniwani.controllers.dtos.SentenceCompDTO;
 import dev.samuel.kaniwani.controllers.dtos.SentenceDTO;
 import dev.samuel.kaniwani.entities.Sentence;
 import dev.samuel.kaniwani.repositories.VocabularyRepository;
@@ -25,5 +26,10 @@ public class SentenceMapper {
     public SentenceDTO toDTO(Sentence sentence) {
         if (sentence == null) { return null; }
         return new SentenceDTO(sentence.getSentence(), sentence.getTranslation(), sentence.getVocabulary().getIdeogram());
+    }
+
+    public SentenceCompDTO toCompDTO(Sentence sentence) {
+        if (sentence == null) { return null; }
+        return new SentenceCompDTO(sentence.getSentence(), sentence.getTranslation());
     }
 }

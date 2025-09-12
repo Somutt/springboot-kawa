@@ -13,6 +13,6 @@ public record VocabularyDTO(
         String secondaryMeaning,
         String secondaryReading,
         @NotNull Integer level,
-        List<SentenceDTO> sentences
+        List<SentenceCompDTO> sentences
 ) {}
 

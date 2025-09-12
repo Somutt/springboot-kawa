@@ -1,6 +1,6 @@
 package dev.samuel.kaniwani.services.mappers;
 
-import dev.samuel.kaniwani.controllers.dtos.SentenceDTO;
+import dev.samuel.kaniwani.controllers.dtos.SentenceCompDTO;
 import dev.samuel.kaniwani.controllers.dtos.VocabularyDTO;
 import dev.samuel.kaniwani.controllers.utils.VocabularyUtils;
 import dev.samuel.kaniwani.entities.Vocabulary;
@@ -34,7 +34,7 @@ public class VocabularyMapper {
         String secondaryMeaning = vocabulary.getSecondaryMeaning();
         String secondaryReading = vocabulary.getSecondaryReading();
         Integer level = vocabulary.getLevel().getNumber();
-        List<SentenceDTO> sentences = vocabulary.getSentences().stream().map(this.sentenceMapper::toDTO).toList();
+        List<SentenceCompDTO> sentences = vocabulary.getSentences().stream().map(sentenceMapper::toCompDTO).toList();
 
         return new VocabularyDTO(meaning, ideogram, reading, wordType, secondaryMeaning, secondaryReading, level, sentences);
     }
