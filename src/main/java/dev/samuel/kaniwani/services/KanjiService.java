@@ -51,9 +51,7 @@ public class KanjiService {
     public KanjiDTO update(String id, KanjiDTO kanjiDTO) {
         UUID kanjiId = UUID.fromString(id);
         Optional<Kanji> kanjiOptional = repository.findById(kanjiId);
-        if (kanjiOptional.isEmpty()) {
-            return null;
-        }
+        if (kanjiOptional.isEmpty()) { return null; }
         Kanji kanji =  kanjiOptional.get();
         utils.updateKanjiFromDTO(kanji, kanjiDTO);
         return mapper.toDTO(repository.save(kanji));

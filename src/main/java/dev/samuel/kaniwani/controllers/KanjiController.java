@@ -7,7 +7,6 @@ import dev.samuel.kaniwani.services.KanjiService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
 import java.net.URI;
 import java.util.List;
 
