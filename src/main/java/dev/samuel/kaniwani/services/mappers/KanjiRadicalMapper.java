@@ -12,18 +12,14 @@ public class KanjiRadicalMapper {
     public KanjiRadicalMapper() {}
 
     public RadicalCompDTO toRadicalCompDTO(Radical radical) {
-        if (radical == null) {
-            return null;
-        }
+        if (radical == null) { return null; }
         String ideogram = radical.getIdeogram();
         String meaning = radical.getMeaning();
         return new RadicalCompDTO(ideogram, meaning);
     }
 
     public KanjiCompDTO toKanjiCompDTO(Kanji kanji) {
-        if (kanji == null) {
-            return null;
-        }
+        if (kanji == null) { return null; }
         String ideogram = kanji.getIdeogram();
         String meaning = kanji.getMeaning();
         String reading = kanji.getReading();
