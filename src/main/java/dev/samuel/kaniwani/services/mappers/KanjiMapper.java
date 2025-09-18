@@ -2,6 +2,7 @@ package dev.samuel.kaniwani.services.mappers;
 
 import dev.samuel.kaniwani.controllers.dtos.KanjiDTO;
 import dev.samuel.kaniwani.controllers.dtos.RadicalCompDTO;
+import dev.samuel.kaniwani.controllers.dtos.VocabularyCompDTO;
 import dev.samuel.kaniwani.controllers.utils.KanjiUtils;
 import dev.samuel.kaniwani.entities.Kanji;
 import org.springframework.stereotype.Component;
@@ -12,10 +13,14 @@ import java.util.List;
 public class KanjiMapper {
     private final KanjiUtils kanjiUtils;
     private final KanjiRadicalMapper kanjiRadicalMapper;
+    private final KanjiVocabularyMapper kanjiVocabularyMapper;
 
-    public KanjiMapper(KanjiUtils kanjiUtils, KanjiRadicalMapper kanjiRadicalMapper) {
+    public KanjiMapper(KanjiUtils kanjiUtils,
+                       KanjiRadicalMapper kanjiRadicalMapper,
+                       KanjiVocabularyMapper kanjiVocabularyMapper) {
         this.kanjiUtils = kanjiUtils;
         this.kanjiRadicalMapper = kanjiRadicalMapper;
+        this.kanjiVocabularyMapper = kanjiVocabularyMapper;
     }
 
     public Kanji toEntity(KanjiDTO kanjiDTO) {
@@ -36,7 +41,10 @@ public class KanjiMapper {
         Integer level = kanji.getLevel().getNumber();
         List<RadicalCompDTO> radicals = kanji.getRadicals().stream().map(
                 kanjiRadical -> this.kanjiRadicalMapper.toRadicalCompDTO(kanjiRadical.getRadical())).toList();
+        List<VocabularyCompDTO> vocabularies = kanji.getVocabularies().stream().map(
+                kanjiVocabulary -> this.kanjiVocabularyMapper.toVocabularyCompDTO(kanjiVocabulary.getVocabulary())
+        ).toList();
 
-        return new KanjiDTO(ideogram, meaning, reading, onyomi, kunyomi, secondaries, level, radicals);
+        return new KanjiDTO(ideogram, meaning, reading, onyomi, kunyomi, secondaries, level, radicals, vocabularies);
     }
 }

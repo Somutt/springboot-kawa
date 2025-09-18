@@ -12,5 +12,6 @@ public record KanjiDTO(
         String kunyomi,
         String secondaries,
         @NotNull Integer level,
-        List<RadicalCompDTO> radicals
+        List<RadicalCompDTO> radicals,
+        List<VocabularyCompDTO> vocabularies
 ) {}

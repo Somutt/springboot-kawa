@@ -1,5 +1,6 @@
 package dev.samuel.kaniwani.services.mappers;
 
+import dev.samuel.kaniwani.controllers.dtos.KanjiCompDTO;
 import dev.samuel.kaniwani.controllers.dtos.SentenceCompDTO;
 import dev.samuel.kaniwani.controllers.dtos.VocabularyDTO;
 import dev.samuel.kaniwani.controllers.utils.VocabularyUtils;
@@ -12,10 +13,14 @@ import java.util.List;
 public class VocabularyMapper {
     private final VocabularyUtils vocabularyUtils;
     private final SentenceMapper sentenceMapper;
+    private final KanjiVocabularyMapper kanjiVocabularyMapper;
 
-    public VocabularyMapper(VocabularyUtils vocabularyUtils, SentenceMapper sentenceMapper) {
+    public VocabularyMapper(VocabularyUtils vocabularyUtils,
+                            SentenceMapper sentenceMapper,
+                            KanjiVocabularyMapper kanjiVocabularyMapper) {
         this.vocabularyUtils = vocabularyUtils;
         this.sentenceMapper = sentenceMapper;
+        this.kanjiVocabularyMapper = kanjiVocabularyMapper;
     }
 
     public Vocabulary toEntity(VocabularyDTO vocabularyDTO) {
@@ -35,7 +40,12 @@ public class VocabularyMapper {
         String secondaryReading = vocabulary.getSecondaryReading();
         Integer level = vocabulary.getLevel().getNumber();
         List<SentenceCompDTO> sentences = vocabulary.getSentences().stream().map(sentenceMapper::toCompDTO).toList();
+        List<KanjiCompDTO> kanji = vocabulary.getKanji().stream().map(
+                kanjiVocabulary -> this.kanjiVocabularyMapper.toKanjiCompDTO(kanjiVocabulary.getKanji())
+        ).toList();
 
-        return new VocabularyDTO(meaning, ideogram, reading, wordType, secondaryMeaning, secondaryReading, level, sentences);
+        return new VocabularyDTO(meaning, ideogram, reading, wordType,
+                                secondaryMeaning, secondaryReading, level,
+                                sentences, kanji);
     }
 }

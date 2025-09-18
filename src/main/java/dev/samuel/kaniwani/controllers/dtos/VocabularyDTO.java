@@ -12,6 +12,7 @@ public record VocabularyDTO(
         String secondaryMeaning,
         String secondaryReading,
         @NotNull Integer level,
-        List<SentenceCompDTO> sentences
+        List<SentenceCompDTO> sentences,
+        List<KanjiCompDTO> kanji
 ) {}
 
