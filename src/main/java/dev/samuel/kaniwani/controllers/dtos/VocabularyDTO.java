@@ -2,7 +2,6 @@ package dev.samuel.kaniwani.controllers.dtos;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-
 import java.util.List;
 
 public record VocabularyDTO(

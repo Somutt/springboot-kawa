@@ -32,6 +32,9 @@ public class Vocabulary {
     @OneToMany(mappedBy = "vocabulary")
     private Set<Sentence> sentences = new HashSet<>();
 
+    @OneToMany(mappedBy = "id.vocabulary")
+    private Set<KanjiVocabulary> kanji = new HashSet<>();
+
     public UUID getId() {
         return id;
     }
@@ -98,6 +101,10 @@ public class Vocabulary {
 
     public Set<Sentence> getSentences() {
         return sentences;
+    }
+
+    public Set<KanjiVocabulary> getKanji() {
+        return kanji;
     }
 
     @Override

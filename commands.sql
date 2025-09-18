@@ -46,5 +46,13 @@ CREATE TABLE kanji_radical(
 );
 
 ALTER TABLE kanji_radical ADD CONSTRAINT fk_kanji_radical_on_kanji FOREIGN KEY (kanji_id) REFERENCES kanji(id);
-
 ALTER TABLE kanji_radical ADD CONSTRAINT fk_kanji_radical_on_radical FOREIGN KEY (radical_id) REFERENCES radical(id);
+
+CREATE TABLE kanji_vocabulary(
+    kanji_id UUID NOT NULL,
+    vocabulary_id UUID NOT NULL,
+    CONSTRAINT pk_kanji_vocabulary PRIMARY KEY(kanji_id, vocabulary_id)
+);
+
+ALTER TABLE kanji_vocabulary ADD CONSTRAINT fk_kanji_vocabulary_on_kanji FOREIGN KEY (kanji_id) REFERENCES kanji(id);
+ALTER TABLE kanji_vocabulary ADD CONSTRAINT fk_kanji_vocabulary_on_vocabulary FOREIGN KEY (vocabulary_id) REFERENCES vocabulary(id);

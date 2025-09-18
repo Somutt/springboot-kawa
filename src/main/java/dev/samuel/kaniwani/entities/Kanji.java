@@ -29,6 +29,9 @@ public class Kanji {
     @OneToMany(mappedBy = "id.kanji")
     private final Set<KanjiRadical> radicals = new HashSet<>();
 
+    @OneToMany(mappedBy = "id.kanji")
+    private final Set<KanjiVocabulary> vocabularies = new HashSet<>();
+
     public UUID getId() {
         return id;
     }
@@ -95,6 +98,10 @@ public class Kanji {
 
     public Set<KanjiRadical> getRadicals() {
         return radicals;
+    }
+
+    public Set<KanjiVocabulary> getVocabularies() {
+        return vocabularies;
     }
 
     @Override
